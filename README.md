@@ -44,6 +44,27 @@ Tests:
 docker build -f Dockerfile.test -t gpt62eval-test . && docker run --rm gpt62eval-test
 ```
 
+## Model router comparison (post 8)
+
+The same agent and the same ten scenarios, but the model is chosen by [model router](https://learn.microsoft.com/azure/foundry/openai/concepts/model-router) in Microsoft Foundry. Compared are two router deployments (`router-balanced` and `router-cost`) with GPT-6.1 Sol and GPT-6 Luna called directly, five runs per scenario, 200 runs in total.
+
+```bash
+./deploy/deploy-router.sh               # one Foundry resource, two baselines, two router deployments
+uv run --env-file .env python -m gpt62eval.route_control --runs 5
+uv run --env-file .env python -m gpt62eval.run --models gpt-6.1-sol gpt-6-luna router-balanced router-cost --runs 5 --out results/router-full.jsonl
+uv run python -m gpt62eval.report results/router-full.jsonl
+./deploy/teardown.sh deploy/router-config.sh
+```
+
+| File | Content |
+|---|---|
+| `results/router-full.jsonl`, `results/router-full-report.md` | All 200 runs with the served model per call, and the tables |
+| `results/router-control.jsonl` | Single requests without an agent loop, with and without tools |
+| `results/router-probe.jsonl` | Probe with an own `gpt-6.1-sol` deployment in the resource |
+| `results/router-probe-no-own-deployment.jsonl` | The same probe without it |
+
+Routed runs are priced per model call at the rate of the model that answered, plus the router fee of 0.14 USD per million input tokens (Azure retail prices, Sweden Central, Global Standard, checked 2026-12-06). These are list prices and not an invoice.
+
 ## Cost
 
 Global Standard deployments bill per token only. Costs are computed from the Azure retail prices for Sweden Central, Global Standard, short context, in `src/gpt62eval/pricing.py` (checked 2026-11-22).
