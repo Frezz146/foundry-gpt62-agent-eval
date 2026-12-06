@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Deletes the resource group, purges the soft deleted Foundry resource and lists what is left.
+# Usage: deploy/teardown.sh [config file], default deploy/config.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."
-source deploy/config.sh
+source "${1:-deploy/config.sh}"
 
 az account show --query "{subscription:name}" -o table
 if [ "$(az group exists -n "$RG")" = "true" ]; then

@@ -49,6 +49,7 @@ POOL_PRICES: dict[str, Price] = {
     "gpt-5-mini": Price(0.25, 0.025, 2.00, 0.25),
     "gpt-5-nano": Price(0.05, 0.005, 0.40, 0.05),
     "mai-code-2-flash": Price(0.05, 0.005, 0.25, 0.05),
+    "DeepSeek-V4.1-Flash": Price(0.30, 0.006, 1.20, 0.30),
 }
 
 # Meter "Model Routers GL 1M Tokens", charged on input tokens on top of the served model.

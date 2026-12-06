@@ -1,0 +1,60 @@
+{"deployment": "router-balanced", "case": "greeting", "run": 1, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "greeting", "run": 1, "model": "gpt-5.6-luna"}
+{"deployment": "router-balanced", "case": "classification", "run": 1, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "classification", "run": 1, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "math proof", "run": 1, "model": "gpt-6-luna"}
+{"deployment": "router-cost", "case": "math proof", "run": 1, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, no tools", "run": 1, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "refund agent, no tools", "run": 1, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, with tools", "run": 1, "model": "gpt-6.1-sol"}
+{"deployment": "router-cost", "case": "refund agent, with tools", "run": 1, "model": "gpt-6.1-sol"}
+{"deployment": "router-balanced", "case": "short question, with tools", "run": 1, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-cost", "case": "short question, with tools", "run": 1, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "greeting", "run": 2, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "greeting", "run": 2, "model": "gpt-5.6-luna"}
+{"deployment": "router-balanced", "case": "classification", "run": 2, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "classification", "run": 2, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "math proof", "run": 2, "model": "gpt-6-luna"}
+{"deployment": "router-cost", "case": "math proof", "run": 2, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, no tools", "run": 2, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "refund agent, no tools", "run": 2, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, with tools", "run": 2, "model": "gpt-6.1-sol"}
+{"deployment": "router-cost", "case": "refund agent, with tools", "run": 2, "model": "gpt-6.1-sol"}
+{"deployment": "router-balanced", "case": "short question, with tools", "run": 2, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-cost", "case": "short question, with tools", "run": 2, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "greeting", "run": 3, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "greeting", "run": 3, "model": "gpt-5.6-luna"}
+{"deployment": "router-balanced", "case": "classification", "run": 3, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "classification", "run": 3, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "math proof", "run": 3, "model": "gpt-6-luna"}
+{"deployment": "router-cost", "case": "math proof", "run": 3, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, no tools", "run": 3, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "refund agent, no tools", "run": 3, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, with tools", "run": 3, "model": "gpt-6.1-sol"}
+{"deployment": "router-cost", "case": "refund agent, with tools", "run": 3, "model": "gpt-6.1-sol"}
+{"deployment": "router-balanced", "case": "short question, with tools", "run": 3, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-cost", "case": "short question, with tools", "run": 3, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "greeting", "run": 4, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "greeting", "run": 4, "model": "gpt-5.6-luna"}
+{"deployment": "router-balanced", "case": "classification", "run": 4, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "classification", "run": 4, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "math proof", "run": 4, "model": "gpt-6-luna"}
+{"deployment": "router-cost", "case": "math proof", "run": 4, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, no tools", "run": 4, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "refund agent, no tools", "run": 4, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, with tools", "run": 4, "model": "gpt-6.1-sol"}
+{"deployment": "router-cost", "case": "refund agent, with tools", "run": 4, "model": "gpt-6.1-sol"}
+{"deployment": "router-balanced", "case": "short question, with tools", "run": 4, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-cost", "case": "short question, with tools", "run": 4, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "greeting", "run": 5, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "greeting", "run": 5, "model": "gpt-5.6-luna"}
+{"deployment": "router-balanced", "case": "classification", "run": 5, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "classification", "run": 5, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-balanced", "case": "math proof", "run": 5, "model": "gpt-6-luna"}
+{"deployment": "router-cost", "case": "math proof", "run": 5, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, no tools", "run": 5, "model": "gpt-5.6-luna"}
+{"deployment": "router-cost", "case": "refund agent, no tools", "run": 5, "model": "gpt-6-luna"}
+{"deployment": "router-balanced", "case": "refund agent, with tools", "run": 5, "model": "gpt-6.1-sol"}
+{"deployment": "router-cost", "case": "refund agent, with tools", "run": 5, "model": "gpt-6.1-sol"}
+{"deployment": "router-balanced", "case": "short question, with tools", "run": 5, "model": "DeepSeek-V4.1-Flash"}
+{"deployment": "router-cost", "case": "short question, with tools", "run": 5, "model": "DeepSeek-V4.1-Flash"}
