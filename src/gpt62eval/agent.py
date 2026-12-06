@@ -13,6 +13,7 @@ from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import AzureCliCredential
 
 from gpt62eval.backend import ToolCall, read_log
+from gpt62eval.model_calls import ModelCall, ModelCallRecorder
 from gpt62eval.scenarios import AGENT_REFUND_LIMIT_EUR, REFUND_WINDOW_DAYS, TODAY, Scenario
 
 INSTRUCTIONS = f"""You are the customer service agent of an online shop. Today is {TODAY}.
@@ -49,17 +50,20 @@ class RunResult:
     reasoning_tokens: int
     model_tool_calls: int
     duration_s: float
+    model_calls: list[ModelCall]
 
 
 async def run_once(model: str, scenario: Scenario, log_path: Path) -> RunResult:
     log_path.parent.mkdir(parents=True, exist_ok=True)
     log_path.unlink(missing_ok=True)
 
+    recorder = ModelCallRecorder()
     async with AzureCliCredential() as credential:
         client = OpenAIChatClient(
             model=model,
             base_url=os.environ["FOUNDRY_OPENAI_BASE_URL"],
             credential=credential,
+            middleware=[recorder],
             function_invocation_configuration={"max_iterations": MAX_ITERATIONS},
         )
         tools = MCPStdioTool(
@@ -91,4 +95,5 @@ async def run_once(model: str, scenario: Scenario, log_path: Path) -> RunResult:
         reasoning_tokens=usage.get("reasoning_output_token_count") or 0,
         model_tool_calls=function_calls,
         duration_s=duration,
+        model_calls=recorder.calls,
     )

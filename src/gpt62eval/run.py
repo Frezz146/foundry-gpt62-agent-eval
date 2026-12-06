@@ -14,7 +14,7 @@ from pathlib import Path
 
 from gpt62eval.agent import run_once
 from gpt62eval.evaluate import score_run
-from gpt62eval.pricing import PRICES, cost_usd
+from gpt62eval.pricing import PRICES, UnpricedModelError, run_cost_usd
 from gpt62eval.scenarios import SCENARIOS
 
 
@@ -50,16 +50,16 @@ async def main(models: list[str], scenario_ids: list[str], runs: int, out: Path)
                         "output_tokens": r.output_tokens,
                         "reasoning_tokens": r.reasoning_tokens,
                         "duration_s": round(r.duration_s, 2),
-                        "cost_usd": cost_usd(
-                            model,
-                            r.input_tokens,
-                            r.cached_tokens,
-                            r.output_tokens,
-                            r.cache_write_tokens,
-                        ),
                         "reply": r.reply,
                         "calls": [asdict(c) for c in r.calls],
+                        "model_calls": [asdict(c) for c in r.model_calls],
                     }
+                    try:
+                        record["cost_usd"] = run_cost_usd(model, r.model_calls)
+                    except UnpricedModelError as exc:
+                        # The report prices stored model calls again once the price is known.
+                        record["cost_usd"] = None
+                        print(f"WARNING {exc}", flush=True)
                 except Exception as exc:  # noqa: BLE001 a failed run is recorded, not fatal
                     record |= {"error": f"{type(exc).__name__}: {exc}", "success": False}
                 with out.open("a", encoding="utf-8") as f:
